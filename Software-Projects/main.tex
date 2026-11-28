@@ -444,31 +444,25 @@
 
     \node[svc,draw=Accent!70,fill=SoftMint,text width=4.0cm,minimum height=4.75cm]
       (sim) at (0,-0.25) {};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.38cm,inner sep=1.5pt,font=\small]
-      at (0,1.55) {Request Scheduling};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.38cm,inner sep=1.5pt,font=\small]
-      at (0,1.10) {Continuous Batching};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.38cm,inner sep=1.5pt,font=\small]
-      at (0,0.65) {GPU Execution};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.38cm,inner sep=1.5pt,font=\small]
-      at (0,0.20) {Memory Allocation};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.38cm,inner sep=1.5pt,font=\small]
-      at (0,-0.25) {\tiny Multi-Tier KV Cache Management};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.38cm,inner sep=1.5pt,font=\small]
-      at (0,-0.70) {Storage I/O};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.38cm,inner sep=1.5pt,font=\small]
-      at (0,-1.15) {Data Movement};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.38cm,inner sep=1.5pt,font=\small]
-      at (0,-1.60) {Queueing};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.38cm,inner sep=1.5pt,font=\small]
-      at (0,-2.05) {Resource Contention};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
+      at (0,1.62) {Request Scheduling};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
+      at (0,0.89) {Continuous Batching};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
+      at (0,0.16) {GPU Execution};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
+      at (0,-0.57) {Cache Management};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
+      at (0,-1.30) {Storage I/O};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
+      at (0,-2.03) {Resource Contention};
 
     \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.18cm,minimum height=1.12cm]
-      (perf) at (4.35,1.15) {\textbf{Performance}\\\scriptsize TTFT / TPOT\\Throughput / Goodput};
+      (perf) at (4.35,1.35) {\textbf{Performance}\\\scriptsize TTFT / TPOT\\Throughput / Goodput};
     \node[svc,draw=Accent!60,fill=SoftMint,text width=3.18cm,minimum height=1.12cm]
       (power) at (4.35,-0.20) {\textbf{Power \& Energy}\\\scriptsize Peak / Average Power\\System Energy};
     \node[svc,draw=AccentBlue!60,fill=SoftLilac,text width=3.18cm,minimum height=1.12cm]
-      (carbon) at (4.35,-1.55) {\textbf{Carbon}\\\scriptsize Operational Carbon\\Allocated Embodied Carbon};
+      (carbon) at (4.35,-1.75) {\textbf{Carbon}\\\scriptsize Operational Carbon\\Allocated Embodied Carbon};
 
     \draw[->,AccentBlue,thick] (gpuinput.east) -- (sim.west |- gpuinput.east);
     \draw[->,AccentBlue,thick] (meminput.east) -- (sim.west |- meminput.east);
