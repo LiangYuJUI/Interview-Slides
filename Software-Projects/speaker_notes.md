@@ -119,17 +119,13 @@ NeoPower 新動智能是一間做電動車能源管理的新創。我從大二�
 
 研究會評估及重用開源模擬框架、硬體 Profiling 資料和既有建模方法。Hardware Benchmarking、Model Calibration 與 Validation 是校準模型的規劃環節。這是提議中的系統架構；整合和驗證仍在規劃或進行中，並非 GPU Cycle-Accurate Simulation。
 
-## 第 9 張 — Performance-Constrained Resource Optimization
+## 第 9 張 — Research Objectives & Future Work
 
 目標時間：40 秒。
 
-預計探索的變數包括 DRAM 和 SSD 的邏輯快取容量、不同群組的 TTL、快取放置與保留政策，以及還原快取或重新計算的選擇。這些是既有硬體上的邏輯資源配置，不代表會因此減少已安裝硬體或製造階段的碳排。
+這頁整理目前的研究目標。第一，在異質 GPU 上研究 LLM Serving 與多層 KV Cache 管理。第二，依工作負載動態調整 DRAM 和 SSD 的快取配置，以及不同群組的保留時間 TTL。第三，在多樣的 LLM 工作負載和服務需求下評估配置。最後，以符合效能限制為前提，研究如何最佳化系統功率、能耗和碳排。
 
-最佳化目標會考慮系統能耗、Operational Carbon、Allocated Embodied Carbon，以及平均和尖峰功率；同時受 TTFT、TPOT、Required Goodput、Power Budget 和容量限制。Operational Carbon 取決於用電量與電力碳強度；Embodied Carbon 分攤是帳務估算，不能解讀成實際減少硬體製造排放。能源歸因也要避免不同元件重複計算。
-
-這頁的核心問題是：KV Cache Hit Rate 越高，系統能耗就一定越低嗎？重用快取可能省下重複運算，但保留快取、Storage I/O 和資料搬移也會消耗能量。這是要用可比較的工作負載、完成服務量與相同效能限制驗證的研究問題，不是已得到的結論。
-
-目前完成初步文獻整理、研究問題定義和初步框架分析；正在設計建模架構、評估框架可行性與規劃實驗。接下來是重現 Baseline、硬體 Profiling、模型 Calibration / Validation，以及資源最佳化實驗。
+目前研究範圍仍是單一伺服器。Future Work 是進一步延伸到跨多個資料中心、地理分散的 GPU Cluster；這是未來方向，不代表目前已完成跨資料中心系統或實驗。
 
 ## 第 10 張 — Thank You
 

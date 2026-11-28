@@ -474,33 +474,30 @@
 \end{frame}
 
 % ============================================================
-% SLIDE 9 - Performance-constrained cache resource optimization
+% SLIDE 9 - Research objectives and future work
 % ============================================================
-\begin{frame}{Performance-Constrained Resource Optimization}
-  \takeaway{Explore workload-aware cache configurations under serving constraints.}
-  \vspace{0.20cm}
-  {\centering
-  \begin{tikzpicture}[>=Latex]
-    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.65cm,minimum height=2.35cm,align=left]
-      (vars) at (-4.25,0.55) {\centering\textbf{Optimization Variables}\\[2mm]
-      \raggedright\scriptsize DRAM / SSD cache capacity\\Group-specific TTL\\Placement and retention policies\\Restore versus recompute};
-    \node[svc,draw=Accent!70,fill=SoftMint,text width=2.50cm,minimum height=1.05cm]
-      (explore) at (0,0.55) {\textbf{Configuration}\\\textbf{Exploration}};
-    \node[svc,draw=Accent!60,fill=white,text width=3.45cm,minimum height=2.35cm,align=left]
-      (obj) at (4.25,1.45) {\centering\textbf{Objectives}\\[2mm]
-      \raggedright\scriptsize System energy\\Operational carbon\\Allocated embodied carbon\\Average / peak power};
-    \node[svc,draw=AccentBlue!60,fill=SoftLilac,text width=3.45cm,minimum height=2.35cm,align=left]
-      (cons) at (4.25,-1.12) {\centering\textbf{Constraints}\\[2mm]
-      \raggedright\scriptsize TTFT / TPOT\\Required goodput\\Power budget\\Memory / storage capacity};
-    \draw[->,AccentBlue,thick] (vars.east) -- (explore.west);
-    \draw[->,Accent,thick] (explore.east) -- (2.35,0.55) |- (obj.west);
-    \draw[->,Accent,thick] (explore.east) -- (2.35,0.55) |- (cons.west);
-    \node[font=\scriptsize,text=Muted,align=center] at (-4.25,-1.30)
-      {Logical allocation on existing hardware;\\not a change to installed hardware.};
-  \end{tikzpicture}\par}
-  \vspace{0.05cm}
-  {\centering\small\bfseries\color{Accent}Does a higher KV cache hit rate always lead to lower system energy consumption?\par}
-  {\centering\scriptsize Cache reuse can avoid computation; retention, storage I/O and data movement also consume energy.\\Compare equivalent workloads and completed service volume under the same performance constraints.\par}
+\begin{frame}{Research Objectives \& Future Work}
+  \takeaway{Research Objectives}
+  \vspace{0.08cm}
+  \begin{beamercolorbox}[rounded=true,sep=0.14cm,wd=\linewidth]{panelwhite}
+    \begin{itemize}
+      \setlength{\itemsep}{0.02cm}
+      \item \textbf{Heterogeneous GPU Serving}\\[-1pt]
+        {\scriptsize Investigate LLM serving and multi-tier KV cache management across heterogeneous GPUs.}
+      \item \textbf{Dynamic Cache Management}\\[-1pt]
+        {\scriptsize Dynamically adjust DRAM / SSD cache allocation and group-specific retention time (TTL).}
+      \item \textbf{Workload-Aware Evaluation}\\[-1pt]
+        {\scriptsize Evaluate cache configurations under diverse LLM workloads and serving requirements.}
+      \item \textbf{Power \& Carbon Optimization}\\[-1pt]
+        {\scriptsize Optimize system power, energy consumption, and carbon emissions while meeting performance constraints.}
+    \end{itemize}
+  \end{beamercolorbox}
+  \vspace{0.16cm}
+  \begin{beamercolorbox}[rounded=true,sep=0.18cm,wd=\linewidth]{panellilac}
+    {\small\bfseries\color{Accent}Future Work}\par
+    \vspace{0.06cm}
+    {\small Extend the research from a single-server environment to geographically distributed GPU clusters across multiple data centers.}
+  \end{beamercolorbox}
 \end{frame}
 
 % ============================================================

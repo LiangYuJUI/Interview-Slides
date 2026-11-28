@@ -16,7 +16,7 @@ The deck has **10 main slides, including the closing slide, followed by 3 backup
 | 6 | Heterogeneous GPU LLM Serving | Single-server architecture and multi-tier KV cache motivation |
 | 7 | Fine-Grained Performance & Power Modeling | Planned operation-level modeling across heterogeneous GPUs |
 | 8 | Research Methodology: System-Level Simulation | Proposed discrete-event simulation framework and evaluation |
-| 9 | Performance-Constrained Resource Optimization | Cache configuration variables, objectives, constraints and research question |
+| 9 | Research Objectives & Future Work | Research goals and planned expansion to geographically distributed GPU clusters |
 | 10 | Thank You | Close |
 | 11 | SAT-LEX: LLM and SMT-Based Document Verification | Backup flowchart |
 | 12 | ABC Mapper: SO Technology Mapper Baseline | EDA backup |
