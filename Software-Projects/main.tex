@@ -430,39 +430,39 @@
   \vspace{0.22cm}
   {\centering
   \begin{tikzpicture}[>=Latex]
-    \node[font=\small\bfseries,text=AccentBlue] at (-4.35,2.40) {Model Inputs};
-    \node[font=\scriptsize\bfseries,text=Accent] at (0,2.40)
-      {Proposed Discrete-Event Simulator};
-    \node[font=\small\bfseries,text=AccentBlue] at (4.35,2.40) {Evaluation};
+    \node[font=\small\bfseries,text=AccentBlue] at (-4.35,2.70) {Model Inputs};
+    \node[font=\small\bfseries,text=Accent,align=center] at (0,2.70)
+      {Proposed Discrete-Event\\Simulator};
+    \node[font=\small\bfseries,text=AccentBlue] at (4.35,2.70) {Evaluation};
 
-    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.15cm,minimum height=1.12cm]
-      (gpuinput) at (-4.35,1.35) {\textbf{GPU Model}\\\scriptsize Compute / Latency\\Power / Energy};
-    \node[svc,draw=Accent!60,fill=SoftMint,text width=3.15cm,minimum height=1.12cm]
+    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.15cm,minimum height=1.22cm]
+      (gpuinput) at (-4.35,1.45) {\textbf{GPU Model}\\\scriptsize Compute / Latency\\Power / Energy};
+    \node[svc,draw=Accent!60,fill=SoftMint,text width=3.15cm,minimum height=1.22cm]
       (meminput) at (-4.35,-0.20) {\textbf{Memory Model}\\\scriptsize HBM / DRAM / SSD\\I/O / Data Transfer};
-    \node[svc,draw=AccentBlue!60,fill=SoftLilac,text width=3.15cm,minimum height=1.12cm]
-      (workinput) at (-4.35,-1.75) {\textbf{Workload Model}\\\scriptsize Token Length / KV Reuse\\Request Arrival / Batching};
+    \node[svc,draw=AccentBlue!60,fill=SoftLilac,text width=3.15cm,minimum height=1.22cm]
+      (workinput) at (-4.35,-1.85) {\textbf{Workload Model}\\\scriptsize Token Length / KV Reuse\\Request Arrival / Batching};
 
-    \node[svc,draw=Accent!70,fill=SoftMint,text width=4.0cm,minimum height=4.75cm]
+    \node[svc,draw=Accent!70,fill=SoftMint,text width=4.0cm,minimum height=4.95cm]
       (sim) at (0,-0.25) {};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
-      at (0,1.62) {Request Scheduling};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
-      at (0,0.89) {Continuous Batching};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
-      at (0,0.16) {GPU Execution};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
-      at (0,-0.57) {Cache Management};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
-      at (0,-1.30) {Storage I/O};
-    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.44cm,inner sep=2pt,font=\small]
-      at (0,-2.03) {Resource Contention};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,1.70) {Request Scheduling};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,0.94) {Continuous Batching};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,0.18) {GPU Execution};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,-0.58) {Cache Management};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,-1.34) {Storage I/O};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,-2.10) {Resource Contention};
 
-    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.18cm,minimum height=1.12cm]
-      (perf) at (4.35,1.35) {\textbf{Performance}\\\scriptsize TTFT / TPOT\\Throughput / Goodput};
-    \node[svc,draw=Accent!60,fill=SoftMint,text width=3.18cm,minimum height=1.12cm]
+    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.18cm,minimum height=1.22cm]
+      (perf) at (4.35,1.45) {\textbf{Performance}\\\scriptsize TTFT / TPOT\\Throughput / Goodput};
+    \node[svc,draw=Accent!60,fill=SoftMint,text width=3.18cm,minimum height=1.22cm]
       (power) at (4.35,-0.20) {\textbf{Power \& Energy}\\\scriptsize Peak / Average Power\\System Energy};
-    \node[svc,draw=AccentBlue!60,fill=SoftLilac,text width=3.18cm,minimum height=1.12cm]
-      (carbon) at (4.35,-1.75) {\textbf{Carbon}\\\scriptsize Operational Carbon\\Allocated Embodied Carbon};
+    \node[svc,draw=AccentBlue!60,fill=SoftLilac,text width=3.18cm,minimum height=1.22cm]
+      (carbon) at (4.35,-1.85) {\textbf{Carbon}\\\scriptsize Operational Carbon\\Allocated Embodied Carbon};
 
     \draw[->,AccentBlue,thick] (gpuinput.east) -- (sim.west |- gpuinput.east);
     \draw[->,AccentBlue,thick] (meminput.east) -- (sim.west |- meminput.east);
