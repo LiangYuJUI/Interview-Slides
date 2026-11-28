@@ -430,23 +430,26 @@
   \vspace{0.22cm}
   {\centering
   \begin{tikzpicture}[>=Latex]
-    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.15cm,minimum height=3.30cm,align=left]
-      (inputs) at (-4.35,0) {\centering\textbf{Model Inputs}\\[2mm]
-      \raggedright\scriptsize GPU: compute, latency, power/energy\\[1mm]
-      Memory/storage: HBM / DRAM / SSD; capacity, bandwidth, access latency, I/O and transfer energy\\[1mm]
-      Workload: token lengths, arrivals, KV reuse, batching};
+    \node[font=\small\bfseries,text=AccentBlue] at (-4.35,2.00) {Model Inputs};
+    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.15cm,minimum height=0.78cm]
+      (gpuinput) at (-4.35,1.35) {\textbf{GPU}\\\tiny Compute, latency, power / energy};
+    \node[svc,draw=AccentBlue!60,fill=white,text width=3.15cm,minimum height=1.05cm]
+      (meminput) at (-4.35,-0.05) {\textbf{Memory / Storage}\\\scriptsize HBM / DRAM / SSD\\{\tiny Capacity, bandwidth, access latency}\\{\tiny I/O and transfer energy}};
+    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.15cm,minimum height=0.78cm]
+      (workinput) at (-4.35,-1.55) {\textbf{Workload}\\\tiny Token lengths, arrivals, KV reuse, batching};
     \node[svc,draw=Accent!70,fill=SoftMint,text width=3.72cm,minimum height=3.30cm,align=left]
       (sim) at (0,0) {\centering\textbf{Proposed Discrete-Event Simulator}\\[2mm]
       \raggedright\scriptsize Request scheduling and continuous batching\\GPU execution and memory allocation\\Multi-tier KV cache management\\Storage I/O and data movement\\Queueing and resource contention};
     \node[svc,draw=AccentBlue!60,fill=SoftLilac,text width=3.18cm,minimum height=3.30cm,align=left]
       (eval) at (4.35,0) {\centering\textbf{Evaluation}\\[2mm]
       \raggedright\scriptsize Performance: TTFT, TPOT, throughput, goodput\\Power/energy: average, peak, system energy\\Carbon: operational and allocated embodied carbon};
-    \draw[->,AccentBlue,thick] (inputs.east) -- (sim.west);
+    \draw[->,AccentBlue,thick] (gpuinput.east) -- (sim.west |- gpuinput.east);
+    \draw[->,AccentBlue,thick] (meminput.east) -- (sim.west |- meminput.east);
+    \draw[->,AccentBlue,thick] (workinput.east) -- (sim.west |- workinput.east);
     \draw[->,Accent,thick] (sim.east) -- (eval.west);
     \node[svc,draw=Accent!65,fill=white,text width=7.3cm,minimum height=0.55cm,font=\small]
-      (cal) at (0,-2.25) {\textbf{Hardware Benchmarking} $\rightarrow$ Model Calibration \& Validation (planned)};
+      (cal) at (0,-2.72) {\textbf{Hardware Benchmarking} $\rightarrow$ Model Calibration \& Validation (planned)};
   \end{tikzpicture}\par}
-  \vspace{0.06cm}
   {\centering\scriptsize Proposed architecture; evaluate and reuse open-source frameworks, profiling data and published methods. Integration and validation remain planned.\par}
 \end{frame}
 
