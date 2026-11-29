@@ -1,10 +1,10 @@
 # 口說備忘：Software Engineering · Testing & Simulation · LLM Serving Optimization
 
-投影片共 13 張（10 張主講，含結尾；3 張問答備用）。英文投影片搭配繁體中文口說稿。研究正式題目為 **Carbon- and Power-Aware Multi-Tier KV Cache Management for Heterogeneous GPU LLM Serving**，範圍是單一伺服器內的異質 GPU 推論系統。
+投影片共 12 張（9 張主講，含結尾；3 張問答備用）。英文投影片搭配繁體中文口說稿。研究正式題目為 **Carbon- and Power-Aware Multi-Tier KV Cache Management for Heterogeneous GPU LLM Serving**，範圍是單一伺服器內的異質 GPU 推論系統。
 
 ## 時間配置
 
-完整主講約 **7–8 分鐘**，LLM 研究段約 **3 分鐘**。下表是排練目標；依面試官背景，可縮短案例或補充技術備註。備用投影片供問答使用，不計入主講時間。
+完整主講約 **6 分 25 秒**，LLM 研究段約 **2 分 15 秒**。下表是排練目標；依面試官背景，可縮短案例或補充技術備註。備用投影片供問答使用，不計入主講時間。
 
 | 張 | 主題 | 目標時間 |
 | --- | --- | --- |
@@ -14,10 +14,9 @@
 | 4 | NeoPower 情境模擬 | 80 秒 |
 | 5 | NeoPower 部署前後驗證 | 70 秒 |
 | 6 | 異質 GPU LLM Serving | 45 秒 |
-| 7 | 效能與功耗建模 | 45 秒 |
-| 8 | 系統級模擬研究方法 | 50 秒 |
-| 9 | 效能限制下的資源最佳化 | 40 秒 |
-| 10 | 結語 | 10 秒 |
+| 7 | 系統級模擬研究方法 | 50 秒 |
+| 8 | 研究目標與未來方向 | 40 秒 |
+| 9 | 結語 | 10 秒 |
 
 ## 第 1 張 — Software Engineering & System Simulation
 
@@ -101,15 +100,7 @@ NeoPower 新動智能是一間做電動車能源管理的新創。我從大二�
 
 目標是在符合 Serving 效能要求下提升能源效率並降低碳排。這些仍是研究目標，尚無實驗結果。
 
-## 第 7 張 — Performance & Power Modeling
-
-目標時間：45 秒。
-
-要比較不同 GPU 和快取配置，首先需要掌握不同推論工作在硬體上的時間與能耗。這裡將模型分成四類：Prefill Attention、Prefill FFN、Decode Attention 和 Decode FFN。Attention 與 FFN 在這裡是建模分類，並不是要把它們部署成分離的 GPU Worker。
-
-建模會考慮 GPU 運算吞吐量、記憶體頻寬與容量、Batch Size、Sequence Length 和工作負載特徵，預期估計輸出是 Latency（毫秒）、Power（瓦特）與 Energy（焦耳）。Hardware Profiling、模型建構、Calibration 與 Validation 都是接下來要做的研究工作，目前沒有宣稱已完成或驗證模型。
-
-## 第 8 張 — Research Methodology: System-Level Simulation
+## 第 7 張 — Research Methodology: System-Level Simulation
 
 目標時間：50 秒。
 
@@ -119,7 +110,7 @@ NeoPower 新動智能是一間做電動車能源管理的新創。我從大二�
 
 研究會評估及重用開源模擬框架、硬體 Profiling 資料和既有建模方法。Hardware Benchmarking、Model Calibration 與 Validation 是校準模型的規劃環節。這是提議中的系統架構；整合和驗證仍在規劃或進行中，並非 GPU Cycle-Accurate Simulation。
 
-## 第 9 張 — Research Objectives & Future Work
+## 第 8 張 — Research Objectives & Future Work
 
 目標時間：40 秒。
 
@@ -127,12 +118,12 @@ NeoPower 新動智能是一間做電動車能源管理的新創。我從大二�
 
 目前研究範圍仍是單一伺服器。Future Work 是進一步延伸到跨多個資料中心、地理分散的 GPU Cluster；這是未來方向，不代表目前已完成跨資料中心系統或實驗。
 
-## 第 10 張 — Thank You
+## 第 9 張 — Thank You
 
 目標時間：10 秒。
 
 NeoPower 的經驗讓我實際參與軟體開發、系統模擬、測試與驗證；接下來我希望把這些 Systems Engineering 經驗用在 LLM Serving，透過硬體特性分析、效能模型與系統模擬研究資源管理。謝謝各位，歡迎提問。
 
-## 備用投影片 — Slides 11–13
+## 備用投影片 — Slides 10–12
 
-第 11 張 SAT-LEX 說明如何把法律文件轉成 SMT Constraints、把報告或情境轉成 Logical Variables，再用 SMT Solver 檢查一致性。第 12–13 張是 ABC Technology Mapping 的備用內容，可在面試官詢問 EDA 專案時使用。三張備用頁不計入主講時間。
+第 10 張 SAT-LEX 說明如何把法律文件轉成 SMT Constraints、把報告或情境轉成 Logical Variables，再用 SMT Solver 檢查一致性。第 11–12 張是 ABC Technology Mapping 的備用內容，可在面試官詢問 EDA 專案時使用。三張備用頁不計入主講時間。

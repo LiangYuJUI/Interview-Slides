@@ -2,7 +2,7 @@
 
 Interview presentation for software, systems, and EDA roles by Yu-Jui Liang. The deck presents NeoPower software engineering, simulation and validation experience, followed by the research direction **Carbon- and Power-Aware Multi-Tier KV Cache Management for Heterogeneous GPU LLM Serving**. The research scope is a single server with heterogeneous GPUs and KV cache tiers spanning HBM, host DRAM and SSD.
 
-The deck has **10 main slides, including the closing slide, followed by 3 backup slides**. The LLM research section is designed for about **3 minutes**; the complete main presentation is about **7–8 minutes**. Traditional Chinese speaker scripts and technical notes are in `speaker_notes.md` and are not embedded in the PDF.
+The deck has **9 main slides, including the closing slide, followed by 3 backup slides**. The LLM research section is designed for about **2 minutes 15 seconds**; the complete main presentation is about **6 minutes 25 seconds**. Traditional Chinese speaker scripts and technical notes are in `speaker_notes.md` and are not embedded in the PDF.
 
 ## Slide organization
 
@@ -14,15 +14,14 @@ The deck has **10 main slides, including the closing slide, followed by 3 backup
 | 4 | NeoPower: Scenario-Based System Simulation | Custom simulator and representative scenarios |
 | 5 | NeoPower: Testing & Production Reliability | Deployment gate and operational validation |
 | 6 | Heterogeneous GPU LLM Serving | Single-server architecture and multi-tier KV cache motivation |
-| 7 | Performance & Power Modeling | Planned operation-level modeling across heterogeneous GPUs |
-| 8 | Research Methodology: System-Level Simulation | Proposed discrete-event simulation framework and evaluation |
-| 9 | Research Objectives & Future Work | Research goals and planned expansion to geographically distributed GPU clusters |
-| 10 | Thank You | Close |
-| 11 | SAT-LEX: LLM and SMT-Based Document Verification | Backup flowchart |
-| 12 | ABC Mapper: SO Technology Mapper Baseline | EDA backup |
-| 13 | Single-Output vs Multi-Output Cell Mapping | EDA backup |
+| 7 | Research Methodology: System-Level Simulation | Proposed discrete-event simulation framework and evaluation |
+| 8 | Research Objectives & Future Work | Research goals and planned expansion to geographically distributed GPU clusters |
+| 9 | Thank You | Close |
+| 10 | SAT-LEX: LLM and SMT-Based Document Verification | Backup flowchart |
+| 11 | ABC Mapper: SO Technology Mapper Baseline | EDA backup |
+| 12 | Single-Output vs Multi-Output Cell Mapping | EDA backup |
 
-Slides 2–5 and the original backup-slide content and layout are preserved. The former research section has been expanded from two slides to four. The previous deck is archived as `main-old.tex`, `main-old.pdf`, `README-old.md` and `speaker_notes-old.md`; the archived PDF is an exact copy of the prior PDF.
+Slides 2–5 and the original backup-slide content and layout are preserved. The LLM research section appears on Slides 6–8. The previous deck is archived as `main-old.tex`, `main-old.pdf`, `README-old.md` and `speaker_notes-old.md`; the archived PDF is an exact copy of the prior PDF.
 
 ## Research scope and status
 
@@ -53,7 +52,6 @@ The mapping backup slides reuse image assets in `../EDA-CAD-Project/figures/`. K
 
 - Preserve the 16:9 Madrid-inspired Beamer style, palette, typography and editable TikZ diagrams.
 - Slide 6 describes a conceptual single-server architecture and does not assume a particular interconnect or direct GPU-to-SSD access.
-- Slide 7 separates Prefill Attention, Prefill FFN, Decode Attention and Decode FFN as modeling categories, not physically separated workers.
-- Slide 8 describes proposed system-level discrete-event simulation, not cycle-accurate GPU simulation. Calibration and validation are planned activities.
-- Slide 9 distinguishes logical cache allocation from physical hardware provisioning and frames cache-hit energy behavior as a research question.
-- Check for exactly 13 pages, overflow warnings, missing images and visual defects after rebuilding. Render and inspect the four research slides, cover, close and backup slides.
+- Slide 7 describes proposed system-level discrete-event simulation, not cycle-accurate GPU simulation. Calibration and validation are planned activities.
+- Slide 8 presents research objectives and future expansion; the current scope remains a single server.
+- Check for exactly 12 pages, overflow warnings, missing images and visual defects after rebuilding. Render and inspect the three research slides, cover, close and backup slides.
