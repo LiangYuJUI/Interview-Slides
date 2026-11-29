@@ -341,35 +341,34 @@
 \resumeSubHeadingListStart
 
 % ============================================================
-% Project 1 - HBM/HBF-Aware MoE Serving
+% Project 1 - Heterogeneous GPU LLM Serving
 % ============================================================
 
 \resumeProjectHeading
-  {HBM/HBF-Aware MoE Serving with Attention--Expert Disaggregation}
+  {Heterogeneous GPU LLM Serving with Multi-Tier KV Cache Management}
   {
-    System-Level Simulation / GPU Scheduling / Memory-System Co-Design
+    System-Level Simulation / GPU Scheduling / Memory and Storage Systems
   }
   {Oct. 2026 -- Present}
 
 \resumeItemListStart
 
   \resumeItem{
-    Investigating cross-data-center Mixture-of-Experts (MoE) serving with global
-    request routing and local Attention--Expert scheduling, targeting higher
-    SLO-compliant throughput per watt.
+    Investigating energy- and carbon-efficient LLM serving on heterogeneous GPUs,
+    considering differences in computational performance, memory bandwidth,
+    and power consumption.
   }
 
   \resumeItem{
-    Exploring worker memory profiles and workload placement: HBM-rich GPUs for
-    attention and active KV cache; HBF-rich GPUs for expert weights with an HBM
-    hot set, balancing latency, power, and throughput.
+    Exploring dynamic multi-tier KV cache management across GPU HBM, host DRAM,
+    and SSD storage, including cache allocation and retention policies under
+    diverse workloads.
   }
 
   \resumeItem{
-    Developing a system-level simulation methodology using an open-source
-    GPU-cluster serving simulator as the architectural starting point; planning
-    GPU-memory and storage-model integration based on public specifications
-    and published models to evaluate scheduling strategies.
+    Designing a discrete-event simulation framework to model GPU execution,
+    request scheduling, continuous batching, and memory/storage I/O, targeting
+    performance, energy, and carbon evaluation.
   }
 
 \resumeItemListEnd
