@@ -223,8 +223,7 @@
 
 % Skill line
 \newcommand{\skillBlock}[2]{
-  \textbf{#1}\\[-1pt]
-  #2\\[4pt]
+  \textbf{#1:} #2\\[1pt]
 }
 
 
@@ -489,11 +488,11 @@
 \begin{itemize}[
   leftmargin=0pt,
   label={},
-  itemsep=1pt,
-  topsep=2pt
+  itemsep=0pt,
+  topsep=0pt
 ]
 
-\small{
+\footnotesize{
 \item{
 
   \skillBlock{Programming / HDL}
@@ -501,15 +500,25 @@
     C/C++, Python, Tcl, Bash, Verilog, SystemVerilog
   }
 
-  \skillBlock{EDA / IC Design}
+  \skillBlock{EDA / CAD Tools}
   {
-    Logic synthesis, technology mapping, STA, physical design / APR,
-    RTL-to-GDS, timing closure, timing ECO, PPA analysis
+    Design Compiler (DC), VCS, Innovus, PrimeTime
   }
 
-  \skillBlock{Tools / Platforms}
+  \skillBlock{Physical Design / STA}
   {
-    PyTorch, CUDA, Linux, Docker
+    RTL-to-GDS, APR, Setup/Hold Analysis, Timing Closure, Timing ECO, PPA Optimization
+  }
+
+  \skillBlock{Digital IC / Verification}
+  {
+    RTL Design, Logic Synthesis, RTL and Gate-Level Simulation
+  }
+
+  \skillBlock{ML / EDA Algorithms}
+  {
+    PyTorch, CUDA, Reinforcement Learning, Diffusion Models, Technology Mapping,
+    Simulated Annealing
   }
 
 }
