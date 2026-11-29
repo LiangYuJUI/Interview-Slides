@@ -14,7 +14,7 @@
 | 4 | NeoPower 情境模擬 | 80 秒 |
 | 5 | NeoPower 部署前後驗證 | 70 秒 |
 | 6 | 異質 GPU LLM Serving | 45 秒 |
-| 7 | 細粒度效能與功耗建模 | 45 秒 |
+| 7 | 效能與功耗建模 | 45 秒 |
 | 8 | 系統級模擬研究方法 | 50 秒 |
 | 9 | 效能限制下的資源最佳化 | 40 秒 |
 | 10 | 結語 | 10 秒 |
@@ -101,7 +101,7 @@ NeoPower 新動智能是一間做電動車能源管理的新創。我從大二�
 
 目標是在符合 Serving 效能要求下提升能源效率並降低碳排。這些仍是研究目標，尚無實驗結果。
 
-## 第 7 張 — Fine-Grained Performance & Power Modeling
+## 第 7 張 — Performance & Power Modeling
 
 目標時間：45 秒。
 

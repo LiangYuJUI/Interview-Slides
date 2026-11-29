@@ -14,7 +14,7 @@ The deck has **10 main slides, including the closing slide, followed by 3 backup
 | 4 | NeoPower: Scenario-Based System Simulation | Custom simulator and representative scenarios |
 | 5 | NeoPower: Testing & Production Reliability | Deployment gate and operational validation |
 | 6 | Heterogeneous GPU LLM Serving | Single-server architecture and multi-tier KV cache motivation |
-| 7 | Fine-Grained Performance & Power Modeling | Planned operation-level modeling across heterogeneous GPUs |
+| 7 | Performance & Power Modeling | Planned operation-level modeling across heterogeneous GPUs |
 | 8 | Research Methodology: System-Level Simulation | Proposed discrete-event simulation framework and evaluation |
 | 9 | Research Objectives & Future Work | Research goals and planned expansion to geographically distributed GPU clusters |
 | 10 | Thank You | Close |
