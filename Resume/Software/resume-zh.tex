@@ -1,0 +1,85 @@
+% Traditional Chinese software resume; build with ./build-zh.sh.
+% Content authority: Yu_Jui_Liang_Resume.pdf (English).
+% This template is intentionally isolated from all other resumes.
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,left=0.55in,right=0.55in,top=0.52in,bottom=0.45in]{geometry}
+\usepackage{fontspec,xeCJK}
+\setsansfont{Liberation Sans}[Scale=0.96,
+  UprightFont={Liberation Sans}, BoldFont={Liberation Sans Bold},
+  ItalicFont={Liberation Sans Italic}, BoldItalicFont={Liberation Sans Bold Italic}]
+\setCJKmainfont{Noto Sans CJK JP}[BoldFont={Noto Sans CJK JP Black},ItalicFont={Noto Sans CJK JP},BoldItalicFont={Noto Sans CJK JP Black}]
+\setCJKsansfont{Noto Sans CJK JP}[BoldFont={Noto Sans CJK JP Black},ItalicFont={Noto Sans CJK JP},BoldItalicFont={Noto Sans CJK JP Black}]
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor,titlesec,enumitem,hyperref,tabularx}
+\hypersetup{hidelinks,pdftitle={梁栯睿 Yu-Jui (Stanley) Liang — Software Resume},pdfauthor={Yu-Jui Liang}}
+\urlstyle{same}
+\definecolor{ink}{gray}{0.08}
+\definecolor{muted}{gray}{0.28}
+\definecolor{rulecolor}{gray}{0.82}
+\color{ink}\pagestyle{empty}\raggedright\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\tabcolsep}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\color{rulecolor}{\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+% A fixed date column reserves space even when a formal title wraps.
+\newcommand{\entry}[3]{%
+  \begin{tabularx}{\linewidth}{@{}X@{\hspace{8pt}}r@{}}
+    \textbf{#1} & {\small\itshape\color{muted}#2}\\
+  \end{tabularx}\par\nopagebreak
+  {\small\itshape\color{muted}#3}\par\nopagebreak}
+\newenvironment{points}{\begin{itemize}[label=\textendash,leftmargin=0.18in,labelsep=0.06in,itemsep=1pt,parsep=0pt,topsep=2pt,partopsep=0pt]\small}{\end{itemize}\vspace{2pt}}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{2pt}}
+\begin{document}
+\begin{minipage}[t]{0.64\textwidth}
+{\fontsize{23}{28}\selectfont\textbf{梁栯睿} Yu-Jui (Stanley) Liang}\par
+\vspace{3pt}
+{\small\color{muted}2027 RDSS | Software / System / Validation Engineer}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}\raggedleft\small
+\href{mailto:liangyujui@gmail.com}{liangyujui@gmail.com}\\[1pt]
++886 928 036 397\\[1pt]
+\href{https://www.linkedin.com/in/yu-jui-liang-735a57316}{linkedin.com/in/yu-jui-liang-735a57316}
+\end{minipage}
+\par\vspace{6pt}
+{\small\bfseries\color{muted}Software Engineering \enspace|\enspace Software Testing \& Validation \enspace|\enspace Data Center / GPU Systems \enspace|\enspace EDA / VLSI CAD}
+\section{學歷}
+\entry{國立臺灣大學（National Taiwan University）}{2025.09 -- 預計 2027.06}{資料科學碩士學位學程，碩士在學}
+{\small\textbf{目前研究方向：}Data Center / GPU Systems, Memory Architecture, HW--SW Co-Design, LLM Serving}\par
+\vspace{4pt}
+\entry{國立政治大學（National Chengchi University）}{2021.09 -- 2025.06}{資訊科學學士；電子物理雙主修}
+\section{軟體／系統研究與專案}
+\entry{Heterogeneous GPU LLM Serving with Multi-Tier KV Cache Management}{2026.10 -- 至今}{\textbf{System-Level Simulation} / GPU Scheduling / Memory and Storage Systems}
+\begin{points}
+\item 研究異質 GPU 環境下兼顧能源效率與碳排放的 LLM serving，考量不同 GPU 的運算效能、memory bandwidth、memory capacity 與功耗特性。
+\item 探討 GPU-aware request scheduling 與 workload placement，平衡運算資源、記憶體使用率及 serving performance。
+\item 探討跨 GPU HBM、host DRAM 與 SSD 的動態 multi-tier KV cache management，涵蓋不同 workloads 下的 cache allocation、retention 與 migration 策略。
+\item 設計 discrete-event simulation framework，模擬 GPU execution、request scheduling、continuous batching 與 memory/storage I/O。
+\item 設計系統層級評估方法，分析異質 GPU 與不同 memory/storage configurations 下的 latency、throughput、energy consumption 與 carbon emissions。
+\end{points}
+\entry{SAT-LEX -- LLM and SMT-Based Document Verification System}{2025.11 -- 2026.03}{LLM Application / Constraint Solving / Formal Verification / Automated Reasoning}
+\begin{points}
+\item 開發 LLM-assisted document verification pipeline，將領域規則與文件中擷取的證據轉換為 structured constraints，並透過 SMT solver 進行檢查。
+\item 透過 deterministic solver-based checks 偵測邏輯衝突、條件不一致與缺乏證據支持的結論，提供 LLM-generated reasoning 之外的確定性驗證機制。
+\end{points}
+\entry{Multi-Output Standard-Cell Mapping with MILP and Differentiable Optimization}{2026.04 -- 至今}{C++ / EDA / Technology Mapping / MILP / GPU-Accelerated Optimization}
+\begin{points}
+\item 擴充既有 cut-based mapper，加入 multi-output candidate discovery、Boolean matching 與 MILP-based selection，並將候選結果整合至 differentiable optimization 流程。
+\item 在 30 個 arithmetic benchmarks 上進行 library-based area/delay evaluation 與 correctness checks，相較 single-output mapping 達成\textbf{平均 6\% ADP improvement}。
+\end{points}
+\section{軟體工作經歷}
+\entry{AIMobile Co., Ltd. (Inventec Group)}{2025.04 -- 2025.07}{Contract Software Engineer}
+\begin{points}
+\item 參與企業 R\&D 環境中的 software development、system integration、testing 與 debugging。
+\end{points}
+\entry{Neopower Technologies Co., Ltd.}{2023.06 -- 2025.03}{Contract Software Engineer -- System Testing \& Validation}
+\begin{points}
+\item 自行開發 \textbf{custom system simulator}，重現系統正常運作與 error scenarios，支援部署前可重複執行的 software testing 與 validation，降低對 live-system testing 的依賴。
+\item 執行 \textbf{end-to-end software testing}、\textbf{regression validation} 與 \textbf{post-deployment checks}，包含客戶端 A/B testing 及 log / data analysis，以診斷故障並驗證版本發布後的系統行為。
+\end{points}
+\section{技術技能}
+{\small
+\skill{Programming / Tools}{C/C++, Python, Bash, Tcl, Linux, Git, Docker}
+\skill{Software Engineering}{Computer Architecture, OS, System Simulation, Software Testing / Validation, Test Automation}
+\skill{GPU / AI Systems}{CUDA, PyTorch, GPU Systems, Memory Systems, Hardware--Software Co-Design}
+\skill{EDA / IC Design}{Logic Synthesis, Physical Design, STA / Timing ECO, APR, RTL-to-GDS, PPA Analysis}
+}
+\end{document}

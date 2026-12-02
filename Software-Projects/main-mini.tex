@@ -1,0 +1,529 @@
+% Mini interview deck: M01--M03 (3:00), B01--B09 (Q&A only).
+% Adapted from main.tex; original presentation remains unchanged.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{hyperref}
+\graphicspath{{./}{figures/}}
+\hypersetup{hidelinks}
+
+% --------- Madrid-inspired identity, matched to NV-Testing ---------
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftBlue}{HTML}{E9F2F9}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{Divider}{HTML}{D8E4EB}
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamercolor{normal text}{fg=Ink}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{frametitle}{fg=Ink,bg=SoftBlue}
+\setbeamercolor{title}{fg=Ink}
+\setbeamercolor{subtitle}{fg=Muted}
+\setbeamercolor{block title}{fg=Ink,bg=SoftBlue}
+\setbeamercolor{block body}{fg=Ink,bg=white}
+\setbeamercolor{item}{fg=Accent}
+\setbeamercolor{footline}{fg=Muted,bg=Paper}
+\setbeamercolor{panelblue}{fg=Ink,bg=SoftBlue!60}
+\setbeamercolor{panelmint}{fg=Ink,bg=SoftMint!72}
+\setbeamercolor{panellilac}{fg=Ink,bg=SoftLilac!76}
+\setbeamercolor{panelwhite}{fg=Ink,bg=white}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=.30cm,dp=.16cm,rightskip=.60cm plus 1fil]{footline}%
+      \hfill\ifnum\value{framenumber}<4 Main \quad M0\insertframenumber\,/\,M03\else Backup / Q\&A \quad B0\number\numexpr\value{framenumber}-3\relax\,/\,B09\fi
+    \end{beamercolorbox}}%
+}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.77cm,dp=.18cm,leftskip=.64cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+}
+
+% --------- Reusable text components ---------
+\newcommand{\smalllabel}[1]{{\scriptsize\bfseries\color{Accent}\MakeUppercase{#1}}}
+\newcommand{\takeaway}[1]{%
+  \begin{beamercolorbox}[rounded=true,sep=0.12cm,wd=\linewidth]{block title}%
+    \raggedright\strut\textbf{#1}\strut
+  \end{beamercolorbox}%
+}
+% Diagram styles used across the project and research slides.
+\tikzset{
+  svc/.style={rounded corners=3pt, align=center, font=\small,
+    inner sep=3.5pt, line width=0.75pt},
+  fe/.style={svc, draw=AccentBlue!65, fill=SoftBlue!75,
+    text width=2.45cm, minimum height=1.08cm},
+  be/.style={svc, draw=Accent!80, fill=SoftMint,
+    text width=3.35cm, minimum height=1.08cm},
+  store/.style={svc, draw=AccentBlue!45, fill=white,
+    text width=2.55cm, minimum height=1.28cm},
+  extbox/.style={svc, draw=AccentBlue!55, fill=SoftLilac,
+    text width=2.75cm, minimum height=1.08cm},
+  scen/.style={rounded corners=3pt, align=center, font=\small,
+    text width=2.85cm, minimum height=2.02cm, inner sep=3.5pt, line width=0.75pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\sloppy}},
+  flowstep/.style={draw=Accent!65, fill=white, rounded corners=3pt,
+    minimum height=0.92cm, text width=2.20cm, align=center,
+    inner sep=3pt, font=\small, line width=0.75pt},
+  memcell/.style={rounded corners=3pt, align=center, font=\small,
+    text width=2.48cm, minimum height=1.26cm, inner sep=3pt, line width=0.7pt},
+  demand/.style={rounded corners=3pt, align=center, font=\small,
+    text width=3.05cm, minimum height=0.68cm, inner sep=2pt, line width=0.7pt},
+  srcbox/.style={rounded corners=3pt, align=flush left, font=\small,
+    text width=3.25cm, minimum height=1.78cm, inner sep=4pt, line width=0.75pt},
+  hubbox/.style={rounded corners=3pt, align=flush left, font=\small,
+    text width=3.85cm, minimum height=3.72cm, inner sep=5pt, line width=0.8pt},
+  method/.style={rounded corners=3pt, align=center, font=\small\bfseries,
+    minimum height=0.72cm, text width=2.85cm, inner sep=3pt}
+}
+
+\title[Interview Presentation]{Experience \& Selected Projects}
+\subtitle{Software Engineering \textperiodcentered{} Testing \& Simulation \textperiodcentered{} LLM Serving Optimization}
+\author{Yu-Jui (Stanley) Liang}
+\institute{National Taiwan University}
+\date{}
+
+\begin{document}
+
+% M01 — Combined introduction, education, and professional experience.
+\begin{frame}\relax
+  \vspace*{0.05cm}
+  {\fontsize{23}{27}\selectfont\bfseries\color{Ink}Yu-Jui (Stanley) Liang\par}
+  \vspace{0.07cm}
+  {\small\color{Muted}Software Engineering \textperiodcentered{} GPU Systems \textperiodcentered{} System Simulation\par}
+  \vspace{0.16cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,sep=0.24cm,wd=\linewidth]{panelblue}
+        {\large\bfseries\color{AccentBlue}Education}\par
+        \vspace{0.23cm}
+        {\normalsize\bfseries National Taiwan University}\par
+        {\small M.S. Candidate, Data Science\\Master's Degree Program}\par
+        {\scriptsize\color{Muted}Sep. 2025 -- Expected Jul.--Sep. 2027}\par
+        \vspace{0.10cm}{\color{Divider}\rule{0.90\linewidth}{0.4pt}}\vspace{0.08cm}
+        {\normalsize\bfseries National Chengchi University}\par
+        {\small B.S. in Computer Science\\Double Major in Electronic Physics}\par
+        {\scriptsize\color{Muted}Sep. 2021 -- Jun. 2025}\par
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,sep=0.24cm,wd=\linewidth]{panelmint}
+        {\large\bfseries\color{Accent}Professional Experience}\par
+        \vspace{0.23cm}
+        {\normalsize\bfseries NeoPower Technologies}\par
+        {\small Contract Software Engineer}\par
+        {\scriptsize\color{Muted}Jun. 2023 -- Mar. 2025}\par
+        \vspace{0.10cm}{\color{Divider}\rule{0.90\linewidth}{0.4pt}}\vspace{0.08cm}
+        {\normalsize\bfseries AIMobile -- Inventec Group}\par
+        {\small Contract Software Engineer}\par
+        {\scriptsize\color{Muted}Apr. 2025 -- Jul. 2025}\par
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% M02 — Research scope and expertise; work remains ongoing.
+\begin{frame}{Master's Research \& GPU Systems}\relax
+  {\small\bfseries Heterogeneous GPU LLM Serving with Multi-Tier KV Cache Management\par}
+  \vspace{.08cm}
+  {\scriptsize\color{Muted}Ongoing research and system-level simulator development\par}
+  \vspace{.14cm}
+  {\centering
+  \begin{tikzpicture}[>=Latex]
+    \node[svc,draw=AccentBlue!65,fill=SoftBlue,text width=4.0cm,minimum height=.62cm]
+      (serving) at (0,0) {\textbf{LLM Serving System}};
+    \node[svc,draw=AccentBlue!65,fill=SoftBlue,text width=4.5cm,minimum height=.62cm]
+      (gpu) at (-3.3,-1.02) {GPU Systems};
+    \node[svc,draw=Accent!65,fill=SoftMint,text width=4.5cm,minimum height=.62cm]
+      (memory) at (3.3,-1.02) {Memory \& Storage Systems};
+    \node[svc,draw=Accent!65,fill=SoftMint,text width=6.2cm,minimum height=.62cm]
+      (goal) at (0,-2.04) {\textbf{Performance \& Energy Optimization}};
+    \draw[AccentBlue,thick] (serving.south) -- (0,-.51) -| (gpu.north);
+    \draw[Accent,thick] (0,-.51) -| (memory.north);
+    \draw[AccentBlue,thick] (gpu.south) |- (0,-1.53);
+    \draw[Accent,thick] (memory.south) |- (0,-1.53) -- (goal.north);
+  \end{tikzpicture}\par}
+  \vspace{.20cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,sep=.22cm,wd=\linewidth]{panelblue}
+        {\normalsize\bfseries\color{AccentBlue}GPU \& Memory Systems}\par
+        \vspace{.10cm}
+        \begin{itemize}\small\setlength{\itemsep}{.12cm}
+          \item GPU Architecture
+          \item Memory Hierarchy
+          \item Hardware--Software Co-Design
+        \end{itemize}
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,sep=.22cm,wd=\linewidth]{panelmint}
+        {\normalsize\bfseries\color{Accent}System Software}\par
+        \vspace{.10cm}
+        \begin{itemize}\small\setlength{\itemsep}{.12cm}
+          \item Resource Scheduling
+          \item System-Level Simulation
+          \item Performance \& Energy Modeling
+        \end{itemize}
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% M03 — Team platform experience and individual simulator contribution.
+\begin{frame}{NeoPower: Software Engineering Expertise}\relax
+  {\normalsize\bfseries NeoPower Technologies\par}
+  \vspace{.08cm}
+  {\small\color{Muted}Electric Vehicle Charging Management Platform\par}
+  \vspace{.28cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,sep=.24cm,wd=\linewidth]{panelblue}
+        {\large\bfseries\color{AccentBlue}Software Development}\par
+        \vspace{.18cm}
+        \begin{itemize}\small\setlength{\itemsep}{.24cm}
+          \item \strut Backend Development
+          \item \strut API \& Database Integration
+          \item \strut System Integration
+          \item \strut Debugging \& Maintenance
+        \end{itemize}
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,sep=.24cm,wd=\linewidth]{panelmint}
+        {\large\bfseries\color{Accent}Software Testing}\par
+        \vspace{.18cm}
+        \begin{itemize}\small\setlength{\itemsep}{.24cm}
+          \item \strut Simulator Development
+          \item \strut Test Automation
+          \item \strut Failure Reproduction
+          \item \strut Production Validation
+        \end{itemize}
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+  \vspace{.28cm}
+  \begin{beamercolorbox}[rounded=true,sep=.24cm,wd=\linewidth]{block title}
+    {\normalsize\bfseries\color{AccentBlue}Selected Contribution}\par
+    \vspace{.10cm}
+    {\small Independently developed a \textbf{custom system simulator} for repeatable software testing and failure reproduction.\par}
+  \end{beamercolorbox}
+\end{frame}
+
+% B01 -- Conceptual single-server architecture; no measured results.
+\begin{frame}{Master's Research: Heterogeneous GPU LLM Serving}\relax
+  {\small\bfseries Heterogeneous GPU LLM Serving with Multi-Tier KV Cache Management\par}
+  \vspace{0.22cm}
+  \begin{columns}[c,onlytextwidth]
+  \begin{column}{.62\textwidth}
+  \centering
+  \begin{tikzpicture}[>=Latex,yscale=1.16]
+    \node[font=\small\bfseries] (req) at (0,2.25) {Incoming LLM requests};
+    \node[svc,draw=Accent!75,fill=SoftMint,text width=7.0cm,minimum height=.8cm]
+      (engine) at (0,1.3) {\textbf{LLM serving engine}\\GPU-aware scheduling / continuous batching};
+    \node[svc,draw=AccentBlue!65,fill=SoftBlue,text width=3cm,minimum height=.9cm]
+      (a) at (-2,0) {\textbf{GPU A}\\HBM / KV cache};
+    \node[svc,draw=Accent!65,fill=SoftMint,text width=3cm,minimum height=.9cm]
+      (b) at (2,0) {\textbf{GPU B}\\HBM / KV cache};
+    \node[svc,draw=AccentBlue!50,fill=white,text width=3cm,minimum height=.9cm]
+      (dram) at (-2,-1.6) {Host DRAM\\KV cache tier};
+    \node[svc,draw=Accent!60,fill=SoftLilac,text width=3cm,minimum height=.9cm]
+      (ssd) at (2,-1.6) {SSD storage\\KV cache tier};
+    \draw[->,Accent,thick] (req) -- (engine);
+    \draw[->,AccentBlue,thick] (engine.south) -- (0,.7) -| (a.north);
+    \draw[->,Accent,thick] (engine.south) -- (0,.7) -| (b.north);
+    \draw[<->,AccentBlue,thick] (a.south) -- (dram.north);
+    \draw[<->,Accent,thick] (b.south) -- (ssd.north);
+    \draw[Accent,thick] (-2,-.8) -- (2,-.8);
+  \end{tikzpicture}
+  \end{column}
+  \begin{column}{.35\textwidth}
+    {\small\bfseries\color{Accent}Heterogeneous GPUs}\par
+    {\small Different compute performance, memory bandwidth, memory capacity, and power}\par
+    \vspace{.25cm}
+    {\small\bfseries\color{Accent}Research directions}\par
+    \begin{itemize}\small\setlength{\itemsep}{.12cm}
+      \item GPU-aware placement and scheduling
+      \item Dynamic KV cache allocation, retention, and migration
+      \item Performance--energy trade-offs
+    \end{itemize}
+  \end{column}
+  \end{columns}
+  \vspace{.18cm}
+  \takeaway{Improve energy efficiency while meeting LLM serving performance requirements.}
+\end{frame}
+
+% B02 — Proposed system-level simulation methodology.
+\begin{frame}{Research Methodology: System-Level Simulation}
+  \takeaway{Integrate hardware performance and energy models to evaluate serving configurations.}
+  \vspace{0.22cm}
+  {\centering
+  \begin{tikzpicture}[>=Latex]
+    \node[font=\small\bfseries,text=AccentBlue] at (-4.35,2.70) {Model Inputs};
+    \node[font=\small\bfseries,text=Accent,align=center] at (0,2.70)
+      {Proposed Discrete-Event\\Simulator};
+    \node[font=\small\bfseries,text=AccentBlue] at (4.35,2.70) {Evaluation};
+
+    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.15cm,minimum height=1.22cm]
+      (gpuinput) at (-4.35,1.45) {\textbf{GPU Model}\\\scriptsize Compute / Latency\\Power / Energy};
+    \node[svc,draw=Accent!60,fill=SoftMint,text width=3.15cm,minimum height=1.22cm]
+      (meminput) at (-4.35,-0.20) {\textbf{Memory Model}\\\scriptsize HBM / DRAM / SSD\\I/O / Data Transfer};
+    \node[svc,draw=AccentBlue!60,fill=SoftLilac,text width=3.15cm,minimum height=1.22cm]
+      (workinput) at (-4.35,-1.85) {\textbf{Workload Model}\\\scriptsize Token Length / KV Reuse\\Request Arrival / Batching};
+
+    \node[svc,draw=Accent!70,fill=SoftMint,text width=4.0cm,minimum height=4.95cm]
+      (sim) at (0,-0.25) {};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,1.70) {Request Scheduling};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,0.94) {Continuous Batching};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,0.18) {GPU Execution};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,-0.58) {Cache Management};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,-1.34) {Storage I/O};
+    \node[svc,draw=Accent!25,fill=white,text width=3.75cm,minimum height=0.50cm,inner sep=2pt,font=\small]
+      at (0,-2.10) {Resource Contention};
+
+    \node[svc,draw=AccentBlue!60,fill=SoftBlue,text width=3.18cm,minimum height=1.22cm]
+      (perf) at (4.35,1.45) {\textbf{Performance}\\\scriptsize Throughput / Goodput};
+    \node[svc,draw=Accent!60,fill=SoftMint,text width=3.18cm,minimum height=1.22cm]
+      (power) at (4.35,-0.20) {\textbf{Power \& Energy}\\\scriptsize Peak / Average Power\\System Energy};
+    \node[svc,draw=AccentBlue!60,fill=SoftLilac,text width=3.18cm,minimum height=1.22cm]
+      (carbon) at (4.35,-1.85) {\textbf{Carbon}\\\scriptsize Operational Carbon\\Allocated Embodied Carbon};
+
+    \draw[->,AccentBlue,thick] (gpuinput.east) -- (sim.west |- gpuinput.east);
+    \draw[->,AccentBlue,thick] (meminput.east) -- (sim.west |- meminput.east);
+    \draw[->,AccentBlue,thick] (workinput.east) -- (sim.west |- workinput.east);
+    \draw[->,Accent,thick] (sim.east |- perf.west) -- (perf.west);
+    \draw[->,Accent,thick] (sim.east |- power.west) -- (power.west);
+    \draw[->,Accent,thick] (sim.east |- carbon.west) -- (carbon.west);
+  \end{tikzpicture}\par}
+\end{frame}
+
+% B03 — Backend architecture and personal engineering contributions.
+\begin{frame}{NeoPower: Software Development}\relax
+  \takeaway{Electric Vehicle Charging Management Platform}
+  \vspace{0.28cm}
+  {\centering
+  \begin{tikzpicture}[>=Latex]
+    \node[fe] (ui) at (0,0) {Web frontend};
+    \node[be] (api) at (4.84,0) {Backend APIs};
+    \node[extbox] (vendor) at (10.15,0) {External vehicle \& charging vendors};
+    \node[store] (db) at (3.20,-1.55) {Database\\integration};
+    \node[store] (jobs) at (6.48,-1.55) {Background\\services};
+    \begin{scope}[on background layer]
+      \node[draw=Accent!55,dashed,fill=SoftMint!28,rounded corners=5pt,
+        line width=0.8pt,inner xsep=8pt,inner ysep=7pt,
+        fit={(api)(db)(jobs)}] (boundary) {};
+    \end{scope}
+    \node[anchor=south west,font=\small\bfseries,text=Accent,inner sep=1pt]
+      at ([yshift=2pt]boundary.north west) {Container-Based Service Isolation};
+    \draw[<->,Accent,thick] (ui) -- (api);
+    \draw[<->,Accent,thick] (api) -- (vendor);
+    \draw[<->,AccentBlue,thick] (api.south) -- (db.north);
+    \draw[<->,AccentBlue,thick] (api.south) -- (jobs.north);
+  \end{tikzpicture}\par}
+  \vspace{0.22cm}
+  {\small\bfseries\color{Accent}My contributions}\par\vspace{0.10cm}
+  {\small Backend software development \quad / \quad API and database integration \quad / \quad System integration\par
+  \vspace{0.08cm}Log analysis and debugging \quad / \quad Deployment and maintenance}
+\end{frame}
+
+% B04 — Simulator-based test workflow and production validation.
+\begin{frame}[t]{NeoPower: System Simulation \& Software Testing}\relax
+  \takeaway{I independently developed a custom simulator for repeatable system and failure testing.}
+  \vspace{0.24cm}
+  {\centering
+  \begin{tikzpicture}[>=Latex]
+    \node[flowstep,fill=SoftBlue,text width=2.45cm,minimum height=1.12cm,font=\footnotesize] (hist) at (-5.5,0)
+      {Historical logs / customer feedback};
+    \node[flowstep,fill=SoftBlue,text width=1.78cm,minimum height=1.12cm,font=\footnotesize] (scenario) at (-2.8,0)
+      {Test scenarios};
+    \node[flowstep,fill=SoftLilac,text width=2.85cm,minimum height=1.12cm,font=\footnotesize] (simulator) at (0,0)
+      {External\\system simulator};
+    \node[flowstep,fill=SoftMint,text width=1.80cm,minimum height=1.12cm,font=\footnotesize] (sut) at (2.9,0)
+      {System under test};
+    \node[flowstep,fill=white,text width=1.68cm,minimum height=1.12cm,font=\footnotesize] (validation) at (5.5,0)
+      {Validation};
+    \draw[->,AccentBlue,thick] (hist) -- (scenario);
+    \draw[->,AccentBlue,thick] (scenario) -- (simulator);
+    \draw[->,Accent,thick] (simulator) -- (sut);
+    \draw[->,Accent,thick] (sut) -- (validation);
+  \end{tikzpicture}\par}
+  \vspace{0.28cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,sep=0.18cm,wd=\linewidth]{panelblue}
+        {\small\bfseries\color{AccentBlue}Representative scenarios}\par
+        {\small High load: simultaneous charging requests\par\vspace{.10cm}
+        Network failure: multiple chargers or stations disconnect together}
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,sep=0.18cm,wd=\linewidth]{panelwhite}
+        {\small\bfseries\color{Accent}Pre-deployment: simulator-based testing}\par
+        {\small Automated test scripts\\Functional and regression testing\\Failure reproduction}
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+  \vspace{0.22cm}
+  \begin{beamercolorbox}[rounded=true,sep=0.18cm,wd=\linewidth]{panelmint}
+    {\small\bfseries\color{Accent}Post-deployment: production validation}\par\vspace{.07cm}
+    {\small System log analysis / operating data analysis / customer feedback / production behavior validation}
+  \end{beamercolorbox}
+\end{frame}
+
+% B05 --- Detailed production reliability comparison for technical Q&A.
+\begin{frame}{B05 --- NeoPower: Testing \& Production Reliability}\relax
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+      {\normalsize\bfseries\color{AccentBlue}Pre-Deployment Testing}\par
+      \vspace{0.30cm}
+      \centering
+      \begin{tikzpicture}[>=Latex]
+        \node[scen,text width=4.8cm,minimum height=1.5cm,draw=AccentBlue!65,fill=SoftBlue] (test)
+          {\textbf{Simulator-based validation}\\[2mm]Normal / abnormal conditions\\Regression testing};
+        \node[flowstep,text width=4.8cm,fill=SoftMint] (deploy) at (0,-2.5) {Deploy updated system};
+        \draw[->,thick,Accent] (test) -- node[right,font=\small] {Tests pass} (deploy);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      {\normalsize\bfseries\color{Accent}Post-Deployment Validation}\par
+      \vspace{0.30cm}
+      {\small\bfseries Charging-power allocation algorithms}\par
+      \vspace{0.18cm}
+      {\small Observational cross-site comparison\\under similar operating conditions}\par
+      \vspace{0.22cm}
+      \centering
+      \begin{tikzpicture}[>=Latex]
+        \node[scen,text width=3.35cm,minimum height=1.15cm,draw=AccentBlue!65,fill=SoftBlue] (old) at (0,0)
+          {Some sites\\\textbf{Previous algorithm}};
+        \node[scen,text width=3.35cm,minimum height=1.15cm,draw=Accent!65,fill=SoftMint] (new) at (4.1,0)
+          {Other sites\\\textbf{Updated algorithm}};
+        \node[scen,text width=6.8cm,minimum height=1.3cm,draw=Accent!65,fill=white] (data) at (2.05,-2.05)
+          {\textbf{Compare operating behavior}\\[2mm]System logs / operating data\\Customer feedback};
+        \draw[->,thick,AccentBlue] (old.south) -- (old.south |- data.north);
+        \draw[->,thick,Accent] (new.south) -- (new.south |- data.north);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% B06 -- Proposed assumptions and accounting, not completed validation.
+\begin{frame}{B06 --- Research Objectives \& Future Work}\relax
+  \takeaway{Evaluate scheduling and cache policies under common serving constraints.}
+  \vspace{.25cm}
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{.48\textwidth}
+    {\normalsize\bfseries\color{AccentBlue}Modeling assumptions to evaluate}\par
+    \begin{itemize}\small\setlength{\itemsep}{.18cm}
+      \item GPU compute, latency, and power models
+      \item HBM / DRAM / SSD capacity, bandwidth, I/O latency, and contention
+      \item Request arrivals, token lengths, KV reuse, and cache retention (TTL)
+      \item Logical data transfers; no assumed direct GPU-to-SSD path
+    \end{itemize}
+  \end{column}
+  \begin{column}{.48\textwidth}
+    {\normalsize\bfseries\color{Accent}Evaluation and next steps}\par
+    \begin{itemize}\small\setlength{\itemsep}{.18cm}
+      \item Plan hardware profiling, model calibration, simulator integration, and policy experiments
+      \item Operational carbon: energy $\times$ electricity carbon intensity
+      \item Allocated embodied carbon: an accounting estimate; avoid energy double counting
+      \item Compare matched workloads, service volume, and latency requirements
+    \end{itemize}
+  \end{column}
+  \end{columns}
+  \vspace{.22cm}
+  \begin{beamercolorbox}[rounded=true,sep=.15cm,wd=\linewidth]{panellilac}
+  \small\textbf{Possible future direction:} geographically distributed GPU clusters.\\
+  Current research scope remains a single server; no optimization results are claimed.
+  \end{beamercolorbox}
+\end{frame}
+
+% B07 --- SAT-LEX document verification.
+{\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\begin{frame}{B07 --- SAT-LEX: LLM and SMT-Based Document Verification}\relax
+  \takeaway{Check report or scenario facts against constraints derived from legal documents.}
+  \vspace{0.50cm}
+  {\centering
+  \begin{tikzpicture}[>=Latex]
+    \node[flowstep,fill=SoftBlue,text width=2.45cm,minimum height=1.25cm]
+      (legal) at (0,1.15) {\textbf{Legal}\\\textbf{Documents}};
+    \node[flowstep,fill=SoftLilac,text width=2.45cm,minimum height=1.25cm]
+      (report) at (0,-1.15) {\textbf{Report /}\\\textbf{Scenario Documents}};
+    \node[flowstep,fill=SoftBlue,text width=2.70cm,minimum height=1.25cm]
+      (constraints) at (4.0,1.15) {\textbf{SMT Constraints}\\[2mm]Legal requirements};
+    \node[flowstep,fill=SoftLilac,text width=2.70cm,minimum height=1.25cm]
+      (variables) at (4.0,-1.15) {\textbf{Logical Variables}\\[2mm]Extracted facts};
+    \draw[->,AccentBlue,thick] (legal) -- node[above,font=\small,text=AccentBlue] {LLM} (constraints);
+    \draw[->,AccentBlue,thick] (report) -- node[above,font=\small,text=AccentBlue] {LLM} (variables);
+    \node[flowstep,fill=SoftMint,text width=2.10cm,minimum height=1.35cm]
+      (solver) at (7.85,0) {\textbf{SMT Solver}\\[2mm]Consistency check};
+    \draw[->,Accent,thick] (constraints.east) -- (6.15,1.15) |- ([yshift=0.28cm]solver.west);
+    \draw[->,Accent,thick] (variables.east) -- (6.15,-1.15) |- ([yshift=-0.28cm]solver.west);
+    \node[flowstep,fill=white,text width=2.10cm,minimum height=1.35cm]
+      (result) at (11.05,0) {\textbf{Result}\\[2mm]Consistent\\or conflicting};
+    \draw[->,Accent,thick] (solver) -- (result);
+  \end{tikzpicture}\par}
+\end{frame}
+
+}
+
+% B08–B09 --- EDA mapping backup slides reuse the original source figures.
+\begingroup
+\newcommand{\slidesubtitle}[1]{\smalllabel{#1}}
+\renewcommand{\takeaway}[1]{%
+  \begin{beamercolorbox}[rounded=true,sep=0.15cm,wd=\linewidth]{block title}%
+    \strut\textbf{#1}\strut
+  \end{beamercolorbox}%
+}
+\begin{frame}[label=summary-6]{B08 --- ABC Mapper: SO Technology Mapper Baseline}\relax
+  \vspace{.02cm}
+  \takeaway{The open-source ABC synthesis framework primarily targets single-output cell mapping, leaving joint FA/HA output mapping unsupported in the baseline flow.}
+  \vspace{.08cm}
+  \begin{center}
+    \includegraphics[width=\linewidth,height=4.22cm,keepaspectratio,trim=8bp 158bp 8bp 125bp,clip]{../EDA-CAD-Project/figures/aig-technology-mapping.png}\par
+    \vspace{.06cm}
+    {\small\color{Muted}Same Boolean behavior, realized with ASAP7 7nm library cells.}
+  \end{center}
+\end{frame}
+\begin{frame}[label=summary-7]{B09 --- Single-Output vs Multi-Output Cell Mapping}\relax
+  \takeaway{A shared FA cell can implement two output functions over the same input boundary.}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      \includegraphics[width=\linewidth,height=3.65cm,keepaspectratio,trim=0 105bp 0 250bp,clip]{../EDA-CAD-Project/figures/single-output-cell-mapping.png}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      \includegraphics[width=\linewidth,height=3.65cm,keepaspectratio,trim=0 180bp 0 175bp,clip]{../EDA-CAD-Project/figures/multi-output-cell-mapping.png}
+    \end{column}
+  \end{columns}
+  \vspace{.12cm}
+  {\small Independent multi-output discovery exposes joint output matches beyond single-output-oriented cut retention.}
+  \vfill
+\end{frame}
+\endgroup
+
+\end{document}
